@@ -1,6 +1,6 @@
 # PDF for Aides
 
-Requires Aides 0.9.0 or later with file, format and system host v1. Use the official signed catalog in production. In an isolated development workspace enable PDF in an Area, select only the needed source files or folder on the host and allow list and read. Bind the Skill to the same connector and use local Chat. No account, network, background work, Widget or scripts. Grants are specific to the installation, Area and device.
+Requires Aides 0.8.0 or later with file, format and system host v1. Use the official signed catalog in production. In an isolated development workspace enable PDF in an Area, select only the needed source files or folder on the host and allow list and read. Bind the Skill to the same connector and use local Chat. No account, network, background work, Widget or scripts. Grants are specific to the installation, Area and device.
 
 Ask “Where is the review date on pages 1 and 2 of A.pdf? Cite the page.” Select the exact PDF if ambiguous. The text layer is searched literally, ignoring case. A scan can have no text. References use original filenames and page numbers starting at one. Signed documents remain read-only. Locked, malformed, active or restricted files can be refused. Reopen changed files, reconnect to the same device after an outage and request fresh access after revocation.
 
