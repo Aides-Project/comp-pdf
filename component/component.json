@@ -1,12 +1,39 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "pdf",
+  "name": "PDF",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.9.0",
+  "description": "Search and cite selected PDF pages offline.",
   "license": "MIT",
+  "keywords": [
+    "PDF",
+    "citation",
+    "text layer",
+    "页码",
+    "检索",
+    "文字层"
+  ],
+  "connectors": [
+    {
+      "id": "pdf",
+      "name": "Selected PDFs",
+      "entry": "connector/pdf.json"
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "review",
+      "name": "Search PDF pages",
+      "entry": "skills/review/SKILL.md",
+      "requires": [
+        "connector:pdf"
+      ],
+      "aliases": [
+        "搜索 PDF",
+        "引用 PDF",
+        "查找页码"
+      ]
+    }
   ]
 }

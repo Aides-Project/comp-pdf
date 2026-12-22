@@ -1,0 +1,310 @@
+[
+  {
+    "connector": "pdf",
+    "operation": "files",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "items": [],
+      "more": false,
+      "offset": 0,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "files",
+    "caller": "agent",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1,
+          2
+        ],
+        "query": "Review"
+      }
+    },
+    "output": {
+      "result": {
+        "pageCount": 2,
+        "canCopy": true,
+        "canAssemble": true,
+        "signed": false,
+        "pages": [
+          {
+            "source": 1,
+            "page": 1,
+            "rotation": 0,
+            "hasText": true,
+            "text": "Review"
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          2
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1,
+          2
+        ],
+        "query": "Review"
+      }
+    },
+    "output": {
+      "result": {
+        "pageCount": 2,
+        "canCopy": true,
+        "canAssemble": true,
+        "signed": 0,
+        "pages": [
+          {
+            "source": 1,
+            "page": 1,
+            "rotation": 0,
+            "hasText": true,
+            "text": "Review"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "script",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1,
+          2
+        ],
+        "query": "Review"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "widget",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1,
+          2
+        ],
+        "query": "Review"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1,
+          2
+        ],
+        "query": "Review"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": []
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          0
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          501
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1
+        ],
+        "query": ""
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1
+        ],
+        "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1
+        ],
+        "password": "sample"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          1,
+          2
+        ],
+        "query": "Review"
+      },
+      "path": "source.pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "bad",
+      "params": {
+        "pages": [
+          1,
+          2
+        ],
+        "query": "Review"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "thumbnail",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "thumbnail",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "thumbnail",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 0
+    },
+    "expect": "deny"
+  }
+]
