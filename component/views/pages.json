@@ -1,0 +1,720 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.pages.name",
+  "accessibility": "@l10n:pages.access",
+  "emptyState": "@l10n:pages.empty",
+  "errorState": "@l10n:pages.error",
+  "state": {
+    "pageA": 1,
+    "pageB": 1,
+    "rotateA": 0,
+    "rotateB": 0,
+    "name": "Review.pdf",
+    "search": false,
+    "second": false,
+    "recover": false
+  },
+  "dataSources": [
+    {
+      "id": "files",
+      "operation": "files",
+      "name": "@l10n:source.files",
+      "input": {
+        "limit": 200
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "thumba",
+      "name": "@l10n:action.thumba",
+      "operation": "thumbnail",
+      "input": {
+        "handle": "$state.fileA",
+        "page": "$state.pageA"
+      }
+    },
+    {
+      "id": "checka",
+      "name": "@l10n:action.checka",
+      "operation": "inspect",
+      "input": {
+        "handle": "$state.fileA",
+        "params": {
+          "pages": [
+            "$state.pageA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "find",
+      "name": "@l10n:action.find",
+      "operation": "inspect",
+      "input": {
+        "handle": "$state.fileA",
+        "params": {
+          "pages": [
+            "$state.pageA"
+          ],
+          "query": "$state.query"
+        }
+      }
+    },
+    {
+      "id": "extract",
+      "name": "@l10n:action.extract",
+      "operation": "stage",
+      "input": {
+        "handle": "$state.fileA",
+        "name": "$state.name",
+        "params": {
+          "pages": [
+            {
+              "source": 1,
+              "page": "$state.pageA",
+              "rotate": "$state.rotateA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thumbb",
+      "name": "@l10n:action.thumbb",
+      "operation": "thumbnail",
+      "input": {
+        "handle": "$state.fileB",
+        "page": "$state.pageB"
+      }
+    },
+    {
+      "id": "checkb",
+      "name": "@l10n:action.checkb",
+      "operation": "inspect",
+      "input": {
+        "handle": "$state.fileB",
+        "params": {
+          "pages": [
+            "$state.pageB"
+          ]
+        }
+      }
+    },
+    {
+      "id": "merge",
+      "name": "@l10n:action.merge",
+      "operation": "stage",
+      "input": {
+        "handle": "$state.fileA",
+        "name": "$state.name",
+        "attachments": [
+          "$state.fileB"
+        ],
+        "params": {
+          "pages": [
+            {
+              "source": 1,
+              "page": "$state.pageA",
+              "rotate": "$state.rotateA"
+            },
+            {
+              "source": 2,
+              "page": "$state.pageB",
+              "rotate": "$state.rotateB"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reverse",
+      "name": "@l10n:action.reverse",
+      "operation": "stage",
+      "input": {
+        "handle": "$state.fileA",
+        "name": "$state.name",
+        "attachments": [
+          "$state.fileB"
+        ],
+        "params": {
+          "pages": [
+            {
+              "source": 2,
+              "page": "$state.pageB",
+              "rotate": "$state.rotateB"
+            },
+            {
+              "source": 1,
+              "page": "$state.pageA",
+              "rotate": "$state.rotateA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pair",
+      "name": "@l10n:action.pair",
+      "operation": "stage",
+      "input": {
+        "handle": "$state.fileA",
+        "name": "$state.name",
+        "params": {
+          "pages": [
+            {
+              "source": 1,
+              "page": "$state.pageA",
+              "rotate": "$state.rotateA"
+            },
+            {
+              "source": 1,
+              "page": "$state.pageB",
+              "rotate": "$state.rotateB"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "proof1",
+      "name": "@l10n:action.proof1",
+      "operation": "proof",
+      "input": {
+        "handle": "$result.file",
+        "page": 1
+      }
+    },
+    {
+      "id": "proof2",
+      "name": "@l10n:action.proof2",
+      "operation": "proof",
+      "input": {
+        "handle": "$result.file",
+        "page": 2
+      }
+    },
+    {
+      "id": "save",
+      "name": "@l10n:action.save",
+      "operation": "save",
+      "input": {
+        "directory": "$data.files.directory",
+        "name": "$state.name",
+        "handle": "$result.file"
+      }
+    },
+    {
+      "id": "receipt",
+      "name": "@l10n:action.receipt",
+      "operation": "receipt",
+      "input": {
+        "receipt": "$state.receipt"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:note.scope"
+    },
+    {
+      "type": "picker",
+      "id": "fileA",
+      "title": "@l10n:field.fileA",
+      "required": true,
+      "source": "files",
+      "fields": [
+        "handle",
+        "name"
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "number",
+          "id": "pageA",
+          "title": "@l10n:field.pageA",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "number",
+          "id": "rotateA",
+          "title": "@l10n:field.rotateA",
+          "required": true,
+          "integer": true
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "action": "thumba",
+          "title": "@l10n:action.thumba"
+        },
+        {
+          "type": "button",
+          "action": "checka",
+          "title": "@l10n:action.checka"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "thumba",
+      "fields": [
+        "name"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "checka",
+      "fields": [
+        "pageCount",
+        "canCopy",
+        "signed",
+        "canAssemble"
+      ],
+      "columns": {
+        "pageCount": {
+          "label": "@l10n:column.pageCount"
+        },
+        "canCopy": {
+          "label": "@l10n:column.canCopy"
+        },
+        "signed": {
+          "label": "@l10n:column.signed"
+        },
+        "canAssemble": {
+          "label": "@l10n:column.canAssemble"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "checka",
+      "itemsKey": "pages",
+      "fields": [
+        "page",
+        "rotation",
+        "hasText",
+        "text"
+      ],
+      "columns": {
+        "page": {
+          "label": "@l10n:column.page"
+        },
+        "rotation": {
+          "label": "@l10n:column.rotation"
+        },
+        "hasText": {
+          "label": "@l10n:column.hasText"
+        },
+        "text": {
+          "label": "@l10n:column.text",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "search",
+      "title": "@l10n:toggle.search"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "search",
+      "children": [
+        {
+          "type": "input",
+          "id": "query",
+          "title": "@l10n:field.query",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "find",
+          "title": "@l10n:action.find"
+        },
+        {
+          "type": "result",
+          "action": "find",
+          "itemsKey": "pages",
+          "title": "@l10n:result.search",
+          "fields": [
+            "page",
+            "text"
+          ],
+          "columns": {
+            "page": {
+              "label": "@l10n:column.page"
+            },
+            "text": {
+              "label": "@l10n:column.text",
+              "format": "lines"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "id": "name",
+      "title": "@l10n:field.name",
+      "required": true
+    },
+    {
+      "type": "button",
+      "action": "extract",
+      "title": "@l10n:action.extract"
+    },
+    {
+      "type": "result",
+      "action": "extract",
+      "itemsKey": "pages",
+      "title": "@l10n:result.order",
+      "fields": [
+        "source",
+        "page",
+        "rotation"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:column.source"
+        },
+        "page": {
+          "label": "@l10n:column.page"
+        },
+        "rotation": {
+          "label": "@l10n:column.rotation"
+        }
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "second",
+      "title": "@l10n:toggle.second"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "second",
+      "children": [
+        {
+          "type": "picker",
+          "id": "fileB",
+          "title": "@l10n:field.fileB",
+          "required": true,
+          "source": "files",
+          "fields": [
+            "handle",
+            "name"
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "number",
+              "id": "pageB",
+              "title": "@l10n:field.pageB",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "number",
+              "id": "rotateB",
+              "title": "@l10n:field.rotateB",
+              "required": true,
+              "integer": true
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "thumbb",
+              "title": "@l10n:action.thumbb"
+            },
+            {
+              "type": "button",
+              "action": "checkb",
+              "title": "@l10n:action.checkb"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "thumbb",
+          "fields": [
+            "name"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "checkb",
+          "fields": [
+            "pageCount",
+            "canCopy",
+            "signed",
+            "canAssemble"
+          ],
+          "columns": {
+            "pageCount": {
+              "label": "@l10n:column.pageCount"
+            },
+            "canCopy": {
+              "label": "@l10n:column.canCopy"
+            },
+            "signed": {
+              "label": "@l10n:column.signed"
+            },
+            "canAssemble": {
+              "label": "@l10n:column.canAssemble"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "checkb",
+          "itemsKey": "pages",
+          "fields": [
+            "page",
+            "rotation",
+            "hasText",
+            "text"
+          ],
+          "columns": {
+            "page": {
+              "label": "@l10n:column.page"
+            },
+            "rotation": {
+              "label": "@l10n:column.rotation"
+            },
+            "hasText": {
+              "label": "@l10n:column.hasText"
+            },
+            "text": {
+              "label": "@l10n:column.text",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.order"
+        },
+        {
+          "type": "button",
+          "action": "merge",
+          "title": "@l10n:action.merge"
+        },
+        {
+          "type": "result",
+          "action": "merge",
+          "itemsKey": "pages",
+          "title": "@l10n:result.order",
+          "fields": [
+            "source",
+            "page",
+            "rotation"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:column.source"
+            },
+            "page": {
+              "label": "@l10n:column.page"
+            },
+            "rotation": {
+              "label": "@l10n:column.rotation"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "reverse",
+          "title": "@l10n:action.reverse"
+        },
+        {
+          "type": "result",
+          "action": "reverse",
+          "itemsKey": "pages",
+          "title": "@l10n:result.order",
+          "fields": [
+            "source",
+            "page",
+            "rotation"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:column.source"
+            },
+            "page": {
+              "label": "@l10n:column.page"
+            },
+            "rotation": {
+              "label": "@l10n:column.rotation"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "pair",
+          "title": "@l10n:action.pair"
+        },
+        {
+          "type": "result",
+          "action": "pair",
+          "itemsKey": "pages",
+          "title": "@l10n:result.order",
+          "fields": [
+            "source",
+            "page",
+            "rotation"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:column.source"
+            },
+            "page": {
+              "label": "@l10n:column.page"
+            },
+            "rotation": {
+              "label": "@l10n:column.rotation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:note.save"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "action": "proof1",
+          "title": "@l10n:action.proof1"
+        },
+        {
+          "type": "button",
+          "action": "proof2",
+          "title": "@l10n:action.proof2"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "proof1",
+      "fields": [
+        "name"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "proof2",
+      "fields": [
+        "name"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        }
+      }
+    },
+    {
+      "type": "button",
+      "action": "save",
+      "title": "@l10n:action.save"
+    },
+    {
+      "type": "result",
+      "action": "save",
+      "itemsKey": "items",
+      "title": "@l10n:result.save",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        },
+        "status": {
+          "label": "@l10n:column.status"
+        },
+        "digest": {
+          "label": "@l10n:column.digest"
+        }
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "recover",
+      "title": "@l10n:toggle.recover"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "recover",
+      "children": [
+        {
+          "type": "input",
+          "id": "receipt",
+          "title": "@l10n:field.receipt",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "receipt",
+          "title": "@l10n:action.receipt"
+        },
+        {
+          "type": "result",
+          "action": "receipt",
+          "itemsKey": "items",
+          "title": "@l10n:result.save",
+          "fields": [
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

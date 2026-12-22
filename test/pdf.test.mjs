@@ -20,3 +20,28 @@ test('read only on demand via the selected host resource', () => {
 test('offline contracts include denials', () => {
   execFileSync(process.execPath, [process.env.AIDES_COMPONENT_CLI, 'test', 'component', 'test/fixtures/contracts.json'])
 })
+
+import page from '../component/views/pages.json' with {type:'json'}
+import en from '../component/locales/en.json' with {type:'json'}
+import zh from '../component/locales/zh-Hans.json' with {type:'json'}
+
+const action = id => page.actions.find(a => a.id === id)
+test('explicit actions preserve page origin, order and rotation', () => {
+  assert.deepEqual(page.dataSources.map(s => s.operation), ['files'])
+  const a = {source:1, page:'$state.pageA', rotate:'$state.rotateA'}
+  const b = {source:2, page:'$state.pageB', rotate:'$state.rotateB'}
+  assert.deepEqual(action('merge').input.params.pages, [a,b])
+  assert.deepEqual(action('reverse').input.params.pages, [b,a])
+  assert.deepEqual(action('pair').input.params.pages, [a,{...b, source:1}])
+  assert.deepEqual(action('extract').input.params.pages, [a])
+  for (const id of ['proof1','proof2','save']) assert.equal(action(id).input.handle, '$result.file')
+  assert.equal(action('save').input.directory, '$data.files.directory')
+  assert.deepEqual(operation('save').input.properties.handle, operation('stage').output.properties.file)
+})
+
+test('every native label has English and Chinese text', () => {
+  assert.deepEqual(Object.keys(en).sort(), Object.keys(zh).sort())
+  for (const [,key] of JSON.stringify(page).matchAll(/@l10n:([\w.]+)/g)) {
+    assert(en[key]?.trim() && zh[key]?.trim(), key)
+  }
+})

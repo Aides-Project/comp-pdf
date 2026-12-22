@@ -4,7 +4,7 @@
   "name": "PDF",
   "version": "1.0.0",
   "minAidesVersion": "0.9.0",
-  "description": "Search and cite selected PDF pages offline.",
+  "description": "Search and cite PDF pages, rotate scans, merge selections and split copies locally.",
   "license": "MIT",
   "keywords": [
     "PDF",
@@ -12,7 +12,11 @@
     "text layer",
     "页码",
     "检索",
-    "文字层"
+    "文字层",
+    "merge",
+    "split",
+    "rotate",
+    "extract"
   ],
   "connectors": [
     {
@@ -24,7 +28,7 @@
   "skills": [
     {
       "id": "review",
-      "name": "Search PDF pages",
+      "name": "Review and arrange PDF pages",
       "entry": "skills/review/SKILL.md",
       "requires": [
         "connector:pdf"
@@ -32,7 +36,21 @@
       "aliases": [
         "搜索 PDF",
         "引用 PDF",
-        "查找页码"
+        "查找页码",
+        "合并 PDF",
+        "拆分 PDF",
+        "旋转扫描页",
+        "抽取指定页"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "pages",
+      "name": "PDF",
+      "entry": "views/pages.json",
+      "requires": [
+        "connector:pdf"
       ]
     }
   ]

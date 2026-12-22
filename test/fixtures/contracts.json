@@ -306,5 +306,347 @@
       "page": 0
     },
     "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": [
+          {
+            "source": 1,
+            "page": 2,
+            "rotate": 90
+          },
+          {
+            "source": 2,
+            "page": 1
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "params": {
+        "pages": [
+          {
+            "source": 1,
+            "page": 2,
+            "rotate": 90
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": []
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": [
+          {
+            "source": 0,
+            "page": 2,
+            "rotate": 90
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": [
+          {
+            "source": 1,
+            "page": 2,
+            "rotate": 45
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": [
+          {
+            "source": 1,
+            "page": 501,
+            "rotate": 90
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": [
+          {
+            "source": 1,
+            "page": 2,
+            "rotate": 90,
+            "remove": true
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": [
+          {
+            "source": 1,
+            "page": 2,
+            "rotate": 90
+          },
+          {
+            "source": 2,
+            "page": 1
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Combined.pdf",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "pages": [
+          {
+            "source": 1,
+            "page": 2,
+            "rotate": 90
+          },
+          {
+            "source": 2,
+            "page": 1
+          }
+        ]
+      },
+      "path": "Review.pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "proof",
+    "caller": "view",
+    "input": {
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Combined.pdf",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/pdf"
+      },
+      "page": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "proof",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Combined.pdf",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Combined.pdf",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/pdf"
+      }
+    },
+    "output": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A",
+      "items": [
+        {
+          "index": 0,
+          "name": "Combined.pdf",
+          "status": "ok",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Combined.pdf",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Combined.pdf",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Combined.pdf",
+        "size": 3012,
+        "kind": "external",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/pdf"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Combined.pdf",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Combined.pdf",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "text/plain"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "save",
+    "caller": "automation",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Combined.pdf",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Combined.pdf",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/pdf"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "receipt",
+    "caller": "view",
+    "input": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "receipt",
+    "caller": "agent",
+    "input": {
+      "receipt": "not-receipt"
+    },
+    "expect": "deny"
   }
 ]

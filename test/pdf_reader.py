@@ -76,5 +76,38 @@ class Reading(unittest.TestCase):
             self.assertFalse(data['canAssemble'])
 
 
+class Composition(unittest.TestCase):
+    def test_merge_and_split(self):
+        files = samples()
+        order = [{'source': 1, 'page': 2, 'rotate': 90}, {'source': 2, 'page': 1}]
+        reply, pdf = run([files['A.pdf'], files['B.pdf']], {'pages': order}, 'transform')
+        self.assertEqual(reply['result']['pages'], [
+            {'source': 1, 'page': 2, 'rotation': 90}, {'source': 2, 'page': 1, 'rotation': 0}])
+        verify(pdf)
+        for index in (1, 2):
+            _, single = run([pdf], {'pages': [{'source': 1, 'page': index}]}, 'transform')
+            verify(single, [index])
+
+    def test_unsupported(self):
+        files = samples()
+        p = {'source': 1, 'page': 1}
+        for source in ['locked', 'restricted', 'signed', 'broken', 'nocopy']:
+            self.assertIn('error', run([files[source + '.pdf']], {'pages': [p]}, 'transform')[0])
+        for pages in [[p, p], [dict(p, rotate=45)], [dict(p, page=3)]]:
+            self.assertIn('error', run([files['A.pdf']], {'pages': pages}, 'transform')[0])
+
+
+def verify(pdf, order=(1, 2)):
+    pages = PdfReader(io.BytesIO(pdf), strict=True).pages
+    assert len(pages) == len(order)
+    for page, source in zip(pages, order):
+        if source == 1:
+            assert page.rotation == 90 and not page.extract_text().strip()
+            assert len(page.images) == 1
+            assert page.images[0].image.size == (1200, 600)
+        else:
+            assert page.rotation == 0 and page.extract_text().strip() == 'Review B'
+
+
 if __name__ == '__main__':
     unittest.main()
