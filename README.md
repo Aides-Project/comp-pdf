@@ -1,6 +1,6 @@
 # PDF for Aides
 
-Requires Aides 0.9.0 or later with file and format host v1. Use the official signed catalog in production. In an isolated development workspace enable PDF in an Area, select only the needed source files or folder on the host and allow list and read. Bind the Skill to the same connector and use local Chat. No account, network, background work, Widget or scripts. Grants are specific to the installation, Area and device.
+Requires Aides 0.9.0 or later with file, format and system host v1. Use the official signed catalog in production. In an isolated development workspace enable PDF in an Area, select only the needed source files or folder on the host and allow list and read. Bind the Skill to the same connector and use local Chat. No account, network, background work, Widget or scripts. Grants are specific to the installation, Area and device.
 
 Ask “Where is the review date on pages 1 and 2 of A.pdf? Cite the page.” Select the exact PDF if ambiguous. The text layer is searched literally, ignoring case. A scan can have no text. References use original filenames and page numbers starting at one. Signed documents remain read-only. Locked, malformed, active or restricted files can be refused. Reopen changed files, reconnect to the same device after an outage and request fresh access after revocation.
 
@@ -37,3 +37,9 @@ Try “Combine A.pdf page 2 rotated 90° clockwise with B.pdf page 1. Save as Co
 ## 中文说明
 
 在同一领域绑定 PDF 视图、技能和连接器，仅授予所需原件的列举与读取权限。另存时另选输出目录并允许新建。逐页查看文字和缩略图，逐份确认组装权限。可让本地聊天将 A 的第 2 页顺时针旋转 90°，再接上 B 的第 1 页。核对页序和最终角度后另存为新文件。拆分时逐页另存，文件名不可重复。修改字段后需重新暂存。中断时先查回执，再核对目标目录。撤权后重新选择，不覆盖原件。卸载保留原件及已另存的副本。
+
+## Scanned pages · 扫描页
+
+Read the selected page first. When no text layer is present, choose **Recognize scan** for that source or explicitly ask local Chat to recognize one page. Vision runs on the workspace host. Review the OCR label, source, page and confidence (0 to 1) against the thumbnail. A score is an estimate. Empty text means no recognition. Use the image preview when recognition is unavailable. No indexing, remote fallback or modification of the PDF.
+
+仅在所选页没有文字层时，按需选择对应来源的识别按钮。也可以明确让本地聊天识别指定页。请对照缩略图检查 OCR 来源、页码、置信度和文字。识别结果为空表示未识别到文字。识别不可用时仍可预览图像。不会自动送往云端。

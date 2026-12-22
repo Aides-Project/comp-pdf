@@ -648,5 +648,157 @@
       "receipt": "not-receipt"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "output": {
+      "page": 2,
+      "ocr": true,
+      "text": "MUSEUM",
+      "confidence": 0.98
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "output": {
+      "page": 2,
+      "ocr": true,
+      "text": "",
+      "confidence": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2,
+      "language": "en"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2,
+      "path": "A.pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "output": {
+      "page": 2,
+      "ocr": false,
+      "text": "MUSEUM",
+      "confidence": 0.98
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "output": {
+      "page": 2,
+      "ocr": true,
+      "text": "MUSEUM",
+      "confidence": 1.01
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "output": {
+      "page": 2,
+      "ocr": true,
+      "text": "MUSEUM",
+      "confidence": -0.2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "script",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "widget",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 2
+    },
+    "expect": "deny"
   }
 ]

@@ -1025,6 +1025,81 @@
           "id": "receipt"
         }
       }
+    },
+    {
+      "id": "ocr",
+      "name": "Recognize one scanned PDF page locally",
+      "aliases": [
+        "本机识别一页扫描件"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "handle",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "ocr": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "page",
+          "ocr",
+          "text",
+          "confidence"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "resources": [
+        "source"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "system",
+        "action": "ocr"
+      }
     }
   ]
 }

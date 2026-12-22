@@ -48,6 +48,15 @@
       }
     },
     {
+      "id": "ocra",
+      "name": "@l10n:action.ocra",
+      "operation": "ocr",
+      "input": {
+        "handle": "$state.fileA",
+        "page": "$state.pageA"
+      }
+    },
+    {
       "id": "find",
       "name": "@l10n:action.find",
       "operation": "inspect",
@@ -99,6 +108,15 @@
             "$state.pageB"
           ]
         }
+      }
+    },
+    {
+      "id": "ocrb",
+      "name": "@l10n:action.ocrb",
+      "operation": "ocr",
+      "input": {
+        "handle": "$state.fileB",
+        "page": "$state.pageB"
       }
     },
     {
@@ -219,6 +237,10 @@
       "text": "@l10n:note.scope"
     },
     {
+      "type": "text",
+      "text": "@l10n:note.ocr"
+    },
+    {
       "type": "picker",
       "id": "fileA",
       "title": "@l10n:field.fileA",
@@ -318,6 +340,37 @@
         },
         "hasText": {
           "label": "@l10n:column.hasText"
+        },
+        "text": {
+          "label": "@l10n:column.text",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "button",
+      "action": "ocra",
+      "title": "@l10n:action.ocra"
+    },
+    {
+      "type": "result",
+      "action": "ocra",
+      "title": "@l10n:ocr.A",
+      "fields": [
+        "ocr",
+        "page",
+        "confidence",
+        "text"
+      ],
+      "columns": {
+        "ocr": {
+          "label": "@l10n:column.ocr"
+        },
+        "page": {
+          "label": "@l10n:column.page"
+        },
+        "confidence": {
+          "label": "@l10n:column.confidence"
         },
         "text": {
           "label": "@l10n:column.text",
@@ -508,6 +561,37 @@
             },
             "hasText": {
               "label": "@l10n:column.hasText"
+            },
+            "text": {
+              "label": "@l10n:column.text",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "ocrb",
+          "title": "@l10n:action.ocrb"
+        },
+        {
+          "type": "result",
+          "action": "ocrb",
+          "title": "@l10n:ocr.B",
+          "fields": [
+            "ocr",
+            "page",
+            "confidence",
+            "text"
+          ],
+          "columns": {
+            "ocr": {
+              "label": "@l10n:column.ocr"
+            },
+            "page": {
+              "label": "@l10n:column.page"
+            },
+            "confidence": {
+              "label": "@l10n:column.confidence"
             },
             "text": {
               "label": "@l10n:column.text",

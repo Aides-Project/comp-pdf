@@ -13,15 +13,15 @@ from pypdf.constants import UserAccessPermissions as Permissions
 from pypdf.generic import NameObject, NumberObject
 
 
-def document(label, scan=False):
+def document(label, scan=None, face="Helvetica"):
     result = io.BytesIO()
     canvas = Canvas(result, pagesize=(612, 792), invariant=True)
     canvas.drawString(50, 640, label)
     canvas.showPage()
     if scan:
         image = Image.new('RGB', (1200, 600), 'white')
-        font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 76)
-        ImageDraw.Draw(image).text((80, 200), 'MUSEUM REVIEW 2026', font=font, fill='black')
+        font = ImageFont.truetype(f'/System/Library/Fonts/{face}.ttc', 76)
+        ImageDraw.Draw(image).text((80, 200), scan, font=font, fill='black')
         canvas.drawImage(ImageReader(image), 6, 300, 600, 300)
         canvas.showPage()
     canvas.save()
@@ -29,9 +29,15 @@ def document(label, scan=False):
 
 
 def samples():
-    a = document('Collection A', True)
+    a = document('Collection A', 'MUSEUM REVIEW 2026')
     b = document('Review B')
     files = {'A.pdf': a, 'B.pdf': b, 'broken.pdf': b[:-20]}
+    files['C.pdf'] = document('Collection C', '博物馆年度报告', 'STHeiti Medium')
+    blank = io.BytesIO()
+    canvas = Canvas(blank, pagesize=(612, 792), invariant=True)
+    canvas.showPage()
+    canvas.save()
+    files['blank.pdf'] = blank.getvalue()
     for name in ['signed', 'locked', 'restricted', 'nocopy']:
         writer = PdfWriter(clone_from=io.BytesIO(b))
         if name == 'signed':

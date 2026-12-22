@@ -45,3 +45,13 @@ test('every native label has English and Chinese text', () => {
     assert(en[key]?.trim() && zh[key]?.trim(), key)
   }
 })
+
+test('OCR is a separate action for each source and never a data source', () => {
+  const ocr = operation('ocr')
+  assert.deepEqual(ocr.execution, {adapter:'host', version:1, capability:'system', action:'ocr'})
+  assert.deepEqual(ocr.availability, ['agent','view'])
+  assert.deepEqual(ocr.output.required.sort(), ['confidence','ocr','page','text'])
+  assert.deepEqual(page.actions.filter(a => a.operation === 'ocr').map(a => a.input), [
+    {handle:'$state.fileA', page:'$state.pageA'}, {handle:'$state.fileB', page:'$state.pageB'}
+  ])
+})

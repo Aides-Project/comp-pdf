@@ -16,7 +16,9 @@
     "merge",
     "split",
     "rotate",
-    "extract"
+    "extract",
+    "OCR",
+    "扫描识别"
   ],
   "connectors": [
     {
@@ -40,7 +42,8 @@
         "合并 PDF",
         "拆分 PDF",
         "旋转扫描页",
-        "抽取指定页"
+        "抽取指定页",
+        "识别 PDF 扫描页"
       ]
     }
   ],
