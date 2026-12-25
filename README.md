@@ -1,14 +1,97 @@
 # PDF for Aides
 
-Requires Aides 0.8.0 or later with file, format and system host v1. Use the official signed catalog in production. In an isolated development workspace enable PDF in an Area, select only the needed source files or folder on the host and allow list and read. Bind the Skill to the same connector and use local Chat. No account, network, background work, Widget or scripts. Grants are specific to the installation, Area and device.
+## Overview
 
-Ask “Where is the review date on pages 1 and 2 of A.pdf? Cite the page.” Select the exact PDF if ambiguous. The text layer is searched literally, ignoring case. A scan can have no text. References use original filenames and page numbers starting at one. Signed documents remain read-only. Locked, malformed, active or restricted files can be refused. Reopen changed files, reconnect to the same device after an outage and request fresh access after revocation.
+Use PDF to find a passage, check a scan or assemble a new document from
+selected pages. The PDF View and the **Review and arrange PDF pages** Skill
+work on files you choose on the workspace host. Originals stay intact.
 
-No database or migration. Originals stay with their owner after unbinding or removal. Never send page text to a remote service. To roll back, remove the binding and use an approved compatible version.
+## Features
+
+- Search the text layer for a literal phrase, ignoring case. Citations use
+  the original filename and page numbers starting at 1.
+- Preview a page and check whether copying and assembly are allowed.
+- Recognize a single image-only page on request with local Vision OCR.
+- Rotate pages clockwise, combine pages from different PDFs or split out
+  individual pages. Preview the result before approving each new copy.
+
+## Getting started
+
+1. Install **PDF** from the official signed catalog in Aides. Add it to an
+   Area and bind the PDF View and Skill to the same **Selected PDFs** connector.
+2. Select the files or folder on the workspace host and allow listing and
+   reading. The View lists the first 200 entries. Narrow the selection if needed.
+3. In the View, choose **Source A · PDF**, enter a page number and select
+   **Read and check A**. Use **Preview A** to compare the text with the page.
+4. For searchable pages, turn on **Search this page**, enter a phrase and
+   select **Search page A**. Use local Chat for a longer range.
+
+## Examples
+
+**Find a date.** Ask local Chat “Where is the review date on pages 1 and 2
+of A.pdf? Cite the page.” If several files match, select the exact PDF.
+A search can miss text that appears only in an image.
+
+**Read a scan.** If the selected page allows copying and has no text layer,
+choose **Recognize scan in A** or explicitly ask local Chat to recognize
+that page. Check the OCR source, page and text against the thumbnail.
+Confidence ranges from 0 to 1 and is an estimate. Empty text means that
+Vision recognized nothing. If recognition is unavailable, use the preview.
+
+**Combine two pages.** Ask local Chat “Combine A.pdf page 2 rotated 90°
+clockwise with B.pdf page 1. Save as Combined.pdf.” To do this in the View,
+enable **Arrange two pages**, select both sources and check each page.
+Enter the new filename, set the extra turn for A to 90° and choose
+**Stage A then B**. Check the output order, final rotations and thumbnails
+before selecting **Review Save As…**. Editing any field clears the staged copy.
+
+For two pages from the same PDF, leave source B blank, enter the second
+page number in **Page in B** and choose **Stage both page numbers from A only**.
+To split a document, stage and save each page under a different filename.
+
+**中文示例**　在同一领域绑定 PDF 视图、技能和连接器，仅授权列举与读取所需原件。
+逐页检查文字、缩略图和组装权限。若没有文字层，按需选择“识别 A 中的扫描页”，
+对照预览核实来源、页码、置信度和识别结果。结果为空表示未识别到文字。
+识别不可用时仍可预览图像，扫描页不会自动送往云端。
+
+可以让本地聊天“将 A.pdf 的第 2 页顺时针旋转 90°，再接上 B.pdf 的第 1 页”。
+另选允许新建的输出目录，核对页序和最终角度后另存。修改字段后需重新暂存。
+拆分时逐页另存，文件名不可重复。中断时先查回执并核对目标目录。
+撤权后重新选择。原件不会被覆盖，卸载后原件及已另存的副本均保留。
+
+## Requirements
+
+Use Aides 0.8.0 or later with host v1 file, format and system operations.
+The Skill requires a local Chat model. No separate account or network
+access is required by the component.
+
+For assembly, select up to 16 PDFs totaling at most 32 MiB and 500 pages.
+Use each source page at most once. Extra turns can be 0°, 90°, 180° or
+270° clockwise. Signed PDFs are read-only. Encrypted PDFs and unsupported
+forms cannot be assembled. The host can reject locked, damaged or restricted
+files and active content. Never provide passwords.
+
+## Permissions
+
+The connector needs list and read access to the selected sources. Grants
+apply to one installation, Area and device. Reopen changed files, reconnect
+to the same host after an outage and request fresh access after revocation.
+Keep page text out of remote services. PDF has no scripts, Widget, background
+indexing or remote OCR fallback.
+
+Staging creates no user file. To save, choose a separate output folder with
+create permission and approve each copy. PDF cannot overwrite, move or
+delete originals. Choose another filename on conflict. After an interruption,
+use **Verify an earlier save** with the approval ID and check the destination
+before retrying. Only an `ok` receipt with a matching SHA-256 confirms the copy.
+
+Originals and saved copies remain after unbinding or removal. There is no
+database to migrate. To roll back, remove the binding and use an approved
+compatible version.
 
 ## Development
 
-Use Node.js 24.12 or later and the exact tools revision pinned in both workflows. Run from a clean checkout with a sibling tools clone.
+Use Node.js 24.12 or later and the exact tools revision pinned in both workflows. Run from a clean checkout using a local tools clone.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
@@ -20,26 +103,23 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-Use only a disposable compatible debug host for ZIP tests. Review the archive and receipts before release. No public installation until the signed catalog supports these host operations.
+Use only a disposable compatible debug host for ZIP tests. Review the archive and receipts before release. Official GitHub Releases document changes only. Aides installs official components through its signed catalog.
 
-Optional macOS reader test in a disposable Python environment
+Optionally test the macOS reader in a disposable Python environment.
+
 ~~~sh
 python3 -m pip install pypdf==5.9.0 reportlab==4.4.4
 AIDES_FORMAT_RUNNER=/absolute/path/to/debug/AidesFormatRunner python3 test/pdf_reader.py -v
 ~~~
 
-## Review and save
+## Contributing
 
-Bind the PDF View and the Skill to the same connector. Choose a separate output folder with create permission only when saving. The page lists the first 200 entries. Narrow the source selection for larger folders. Check each source and preview its thumbnail. Turn angles are additional clockwise degrees. Stage one selected page, a pair from A, or one page from each of two sources. Review the order, final rotations and output thumbnails, then request **Save As**. Editing any field clears the preview. Split by staging one page per new filename. Use local Chat for longer selections.
+Follow the [contribution guide](CONTRIBUTING.md) and
+[development checklist](AGENTS.md). Include a synthetic regression case,
+describe permission and compatibility changes, and update the
+[changelog](CHANGELOG.md). Report the verified archive digest in your pull
+request and keep generated archives out of Git.
 
-Try “Combine A.pdf page 2 rotated 90° clockwise with B.pdf page 1. Save as Combined.pdf.” Select at most 16 files totaling 32 MiB and 500 pages. Signed or encrypted documents and unsupported forms cannot be assembled. Do not use passwords or active content. Each new copy needs a separate review. No source replacement or deletion. Approved copies stay after removal. On collision pick another name. A missing confirmation requires checking the receipt and destination before another attempt. Only an ok item with matching SHA-256 confirms the copy.
+## License
 
-## 中文说明
-
-在同一领域绑定 PDF 视图、技能和连接器，仅授予所需原件的列举与读取权限。另存时另选输出目录并允许新建。逐页查看文字和缩略图，逐份确认组装权限。可让本地聊天将 A 的第 2 页顺时针旋转 90°，再接上 B 的第 1 页。核对页序和最终角度后另存为新文件。拆分时逐页另存，文件名不可重复。修改字段后需重新暂存。中断时先查回执，再核对目标目录。撤权后重新选择，不覆盖原件。卸载保留原件及已另存的副本。
-
-## Scanned pages · 扫描页
-
-Read the selected page first. When no text layer is present, choose **Recognize scan** for that source or explicitly ask local Chat to recognize one page. Vision runs on the workspace host. Review the OCR label, source, page and confidence (0 to 1) against the thumbnail. A score is an estimate. Empty text means no recognition. Use the image preview when recognition is unavailable. No indexing, remote fallback or modification of the PDF.
-
-仅在所选页没有文字层时，按需选择对应来源的识别按钮。也可以明确让本地聊天识别指定页。请对照缩略图检查 OCR 来源、页码、置信度和文字。识别结果为空表示未识别到文字。识别不可用时仍可预览图像。不会自动送往云端。
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
