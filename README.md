@@ -103,10 +103,7 @@ compatible version.
 
 ## Development
 
-Use Node.js 24.12 or later and a local tools checkout with chatSummary:1 support.
-The published workflow pins predate that support. Set AIDES_COMPONENT_CLI
-to the absolute path of the compatible CLI before running these checks.
-Keep publication on hold until the shared tools are reviewed and pinned.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
 test -f "$AIDES_COMPONENT_CLI" || exit 1
