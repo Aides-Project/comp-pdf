@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.1.0
+
+### Added
+
+- Check original PDF page numbers and text-layer availability in local Chat.
+- See the page and confidence for explicitly requested local OCR. The two read-only cards omit page text and thumbnails and require Aides 0.8.3 or later.
+
 ## 1.0.0
 
 ### Added

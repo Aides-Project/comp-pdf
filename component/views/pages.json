@@ -4,6 +4,29 @@
   "accessibility": "@l10n:pages.access",
   "emptyState": "@l10n:pages.empty",
   "errorState": "@l10n:pages.error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "pdf",
+      "operation": "inspect",
+      "layout": "table",
+      "fields": [
+        "result.pages.page",
+        "result.pages.hasText"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "pdf",
+      "operation": "ocr",
+      "layout": "list",
+      "fields": [
+        "page",
+        "ocr",
+        "confidence"
+      ]
+    }
+  ],
   "state": {
     "pageA": 1,
     "pageB": 1,

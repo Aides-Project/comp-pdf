@@ -10,6 +10,9 @@ work on files you choose on the workspace host. Originals stay intact.
 
 - Search the text layer for a literal phrase, ignoring case. Citations use
   the original filename and page numbers starting at 1.
+- Check original page numbers and text-layer availability in a local Chat
+  card. A separate OCR card shows the original page, local recognition
+  marker and confidence after an explicit scan request.
 - Preview a page and check whether copying and assembly are allowed.
 - Recognize a single image-only page on request with local Vision OCR.
 - Rotate pages clockwise, combine pages from different PDFs or split out
@@ -30,7 +33,11 @@ work on files you choose on the workspace host. Originals stay intact.
 
 **Find a date.** Ask local Chat “Where is the review date on pages 1 and 2
 of A.pdf? Cite the page.” If several files match, select the exact PDF.
-A search can miss text that appears only in an image.
+A search can miss text that appears only in an image. Use the filename in
+the reply and the original page in the card to check each citation. Cards
+show only the selected page metadata. They expire on the originating
+device and never trigger another search or scan. To see a thumbnail, open
+the authorized PDF View and choose **Preview A** or **Preview B**.
 
 **Read a scan.** If the selected page allows copying and has no text layer,
 choose **Recognize scan in A** or explicitly ask local Chat to recognize
@@ -54,6 +61,11 @@ To split a document, stage and save each page under a different filename.
 对照预览核实来源、页码、置信度和识别结果。结果为空表示未识别到文字。
 识别不可用时仍可预览图像，扫描页不会自动送往云端。
 
+本地聊天的只读卡片列出原件页码和文字层状态。对照回复中的文件名核实引用。
+明确要求识别后，另一张卡片标出原件页码、本机 OCR 和置信度。卡片限发起设备
+短时查看，不含原文或缩略图。查看历史不会重新识别。缩略图需在已授权的 PDF
+视图中手动预览。
+
 可以让本地聊天“将 A.pdf 的第 2 页顺时针旋转 90°，再接上 B.pdf 的第 1 页”。
 另选允许新建的输出目录，核对页序和最终角度后另存。修改字段后需重新暂存。
 拆分时逐页另存，文件名不可重复。中断时先查回执并核对目标目录。
@@ -61,7 +73,7 @@ To split a document, stage and save each page under a different filename.
 
 ## Requirements
 
-Use Aides 0.8.0 or later with host v1 file, format and system operations.
+Use Aides 0.8.3 or later with host v1 file, format and system operations.
 The Skill requires a local Chat model. No separate account or network
 access is required by the component.
 
@@ -91,12 +103,13 @@ compatible version.
 
 ## Development
 
-Use Node.js 24.12 or later and the exact tools revision pinned in both workflows. Run from a clean checkout using a local tools clone.
+Use Node.js 24.12 or later and a local tools checkout with chatSummary:1 support.
+The published workflow pins predate that support. Set AIDES_COMPONENT_CLI
+to the absolute path of the compatible CLI before running these checks.
+Keep publication on hold until the shared tools are reviewed and pinned.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+test -f "$AIDES_COMPONENT_CLI" || exit 1
 for step in inspect validate locales test; do node "$AIDES_COMPONENT_CLI" "$step" component || exit 1; done
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist

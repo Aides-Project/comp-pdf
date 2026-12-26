@@ -1,0 +1,196 @@
+[
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          7,
+          2
+        ]
+      }
+    },
+    "output": {
+      "result": {
+        "pageCount": 8,
+        "canCopy": true,
+        "canAssemble": false,
+        "signed": true,
+        "pages": [
+          {
+            "source": 1,
+            "page": 7,
+            "rotation": 90,
+            "hasText": false,
+            "text": ""
+          },
+          {
+            "source": 1,
+            "page": 2,
+            "rotation": 0,
+            "hasText": true,
+            "text": "Collection"
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          7,
+          2
+        ],
+        "query": "missing"
+      }
+    },
+    "output": {
+      "result": {
+        "pageCount": 8,
+        "canCopy": true,
+        "canAssemble": false,
+        "signed": true,
+        "pages": []
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 7
+    },
+    "output": {
+      "page": 7,
+      "ocr": true,
+      "text": "Museum",
+      "confidence": 0.91
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          7,
+          2
+        ]
+      }
+    },
+    "output": {
+      "result": {
+        "pageCount": 8,
+        "canCopy": true,
+        "canAssemble": false,
+        "signed": true,
+        "pages": [
+          {
+            "source": 1,
+            "page": 0,
+            "rotation": 90,
+            "hasText": false,
+            "text": ""
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "pages": [
+          7,
+          2
+        ]
+      }
+    },
+    "output": {
+      "result": {
+        "pageCount": 8,
+        "canCopy": true,
+        "canAssemble": false,
+        "signed": true,
+        "pages": [
+          {
+            "source": 1,
+            "page": 7,
+            "rotation": 90,
+            "hasText": false,
+            "text": "",
+            "thumbnail": "not permitted"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 7
+    },
+    "output": {
+      "page": 7,
+      "ocr": true,
+      "text": "Museum",
+      "confidence": 0.91,
+      "handle": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 7
+    },
+    "output": {
+      "page": 7,
+      "ocr": false,
+      "text": "Museum",
+      "confidence": 0.91
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pdf",
+    "operation": "ocr",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 7
+    },
+    "output": {
+      "page": 501,
+      "ocr": true,
+      "text": "Museum",
+      "confidence": 0.91
+    },
+    "expect": "deny"
+  }
+]

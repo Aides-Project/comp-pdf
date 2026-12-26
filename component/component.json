@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "pdf",
   "name": "PDF",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
   "description": "Search and cite PDF pages, rotate scans, merge selections and split copies locally.",
   "license": "MIT",
   "keywords": [
